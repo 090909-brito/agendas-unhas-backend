@@ -175,5 +175,59 @@ router.patch("/bookings/:id/duration", async (req, res) => {
     res.status(500).json({ error: "Erro ao ajustar duração." });
   }
 });
+/* -------------------- clientes -------------------- */
+
+// GET /api/clients — lista todas as clientes cadastradas (usado no painel ADM)
+router.get("/clients", async (req, res) => {
+  try {
+    const result = await db.execute({ sql: "SELECT * FROM clients ORDER BY name ASC", args: [] });
+    res.json(rowsToObjects(result));
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Erro ao buscar clientes." });
+  }
+});
+
+// GET /api/clients/search?name=xxx — busca por nome parcial (usado no autofill do agendamento)
+router.get("/clients/search", async (req, res) => {
+  try {
+    const { name } = req.query;
+    if (!name || name.trim().length < 2) return res.json([]);
+    const result = await db.execute({
+      sql: "SELECT * FROM clients WHERE name LIKE ? ORDER BY name ASC LIMIT 8",
+      args: [`%${name.trim()}%`],
+    });
+    res.json(rowsToObjects(result));
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Erro ao buscar clientes." });
+  }
+});
+
+// POST /api/clients — cadastro manual (usado no painel ADM)
+router.post("/clients", async (req, res) => {
+  try {
+    const { name, phone } = req.body || {};
+    if (!name || !phone) {
+      return res.status(400).json({ error: "Nome e telefone são obrigatórios." });
+    }
+    const existing = await db.execute({ sql: "SELECT * FROM clients WHERE phone = ?", args: [phone] });
+    if (existing.rows.length > 0) {
+      return res.status(409).json({ error: "Já existe uma cliente cadastrada com esse telefone." });
+    }
+    const id = `cl_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`;
+    const createdAt = new Date().toISOString();
+    await db.execute({
+      sql: "INSERT INTO clients (id, name, phone, createdAt) VALUES (?, ?, ?, ?)",
+      args: [id, name, phone, createdAt],
+    });
+    const rowResult = await db.execute({ sql: "SELECT * FROM clients WHERE id = ?", args: [id] });
+    res.status(201).json(rowsToObjects(rowResult)[0]);
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Erro ao cadastrar cliente." });
+  }
+});
 
 module.exports = router;
+
