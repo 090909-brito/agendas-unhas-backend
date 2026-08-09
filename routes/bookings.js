@@ -105,7 +105,21 @@ router.post("/bookings", async (req, res) => {
         b.endTime, b.clientName, b.clientPhone, createdAt,
       ],
     });
-
+    // Salva ou atualiza a cliente no cadastro (histórico automático)
+    try {
+      const existingClient = await db.execute({ sql: "SELECT * FROM clients WHERE phone = ?", args: [b.clientPhone] });
+      if (existingClient.rows.length === 0) {
+        const clientId = `cl_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`;
+        await db.execute({
+          sql: "INSERT INTO clients (id, name, phone, createdAt) VALUES (?, ?, ?, ?)",
+          args: [clientId, b.clientName, b.clientPhone, new Date().toISOString()],
+        });
+      } else {
+        await db.execute({ sql: "UPDATE clients SET name = ? WHERE phone = ?", args: [b.clientName, b.clientPhone] });
+      }
+    } catch (clientErr) {
+      console.error("Erro ao salvar cliente (não bloqueia o agendamento):", clientErr);
+    }
     const rowResult = await db.execute({ sql: "SELECT * FROM bookings WHERE id = ?", args: [id] });
     res.status(201).json(rowsToObjects(rowResult)[0]);
   } catch (e) {
