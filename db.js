@@ -32,6 +32,14 @@ async function init() {
       createdAt TEXT NOT NULL,
       reminderSent INTEGER NOT NULL DEFAULT 0
     );
+    `);
+    await db.execute(`
+    CREATE TABLE IF NOT EXISTS clients (
+      id TEXT PRIMARY KEY,
+      name TEXT NOT NULL,
+      phone TEXT NOT NULL UNIQUE,
+      createdAt TEXT NOT NULL
+    );
   `);
 }
 
