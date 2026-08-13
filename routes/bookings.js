@@ -242,6 +242,69 @@ router.post("/clients", async (req, res) => {
     res.status(500).json({ error: "Erro ao cadastrar cliente." });
   }
 });
+// GET /api/blocked-slots?date=2026-08-15&professionalId=carol - lista bloqueios
+router.get("/blocked-slots", async (req, res) => {
+  try {
+    const { date, professionalId } = req.query;
+    let sql = "SELECT * FROM blocked_slots WHERE 1=1";
+    const args = [];
+    if (date) {
+      sql += " AND date = ?";
+      args.push(date);
+    }
+    if (professionalId) {
+      sql += " AND professionalId = ?";
+      args.push(professionalId);
+    }
+    const result = await db.execute({ sql, args });
+    res.json(rowsToObjects(result));
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Erro ao buscar bloqueios" });
+  }
+});
 
+// POST /api/blocked-slots - cria um bloqueio
+router.post("/blocked-slots", async (req, res) => {
+  try {
+    const { professionalId, date, startTime, endTime, reason, allDay } = req.body || {};
+    if (!professionalId || !date) {
+      return res.status(400).json({ error: "Profissional e data são obrigatórios" });
+    }
+    const id = `bl_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`;
+    const createdAt = new Date().toISOString();
+    await db.execute({
+      sql: "INSERT INTO blocked_slots (id, professionalId, date, startTime, endTime, reason, allDay, createdAt) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      args: [
+        id,
+        professionalId,
+        date,
+        allDay ? "00:00" : startTime,
+        allDay ? "23:59" : endTime,
+        reason || null,
+        allDay ? 1 : 0,
+        createdAt,
+      ],
+    });
+    res.status(201).json({ id, professionalId, date, startTime, endTime, reason, allDay: !!allDay, createdAt });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Erro ao criar bloqueio" });
+  }
+});
+
+// DELETE /api/blocked-slots/:id - remove um bloqueio
+router.delete("/blocked-slots/:id", async (req, res) => {
+  try {
+    await db.execute({
+      sql: "DELETE FROM blocked_slots WHERE id = ?",
+      args: [req.params.id],
+    });
+    res.json({ success: true });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ error: "Erro ao remover bloqueio" });
+  }
+});
 module.exports = router;
 
