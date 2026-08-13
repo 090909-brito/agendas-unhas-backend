@@ -41,6 +41,18 @@ async function init() {
       createdAt TEXT NOT NULL
     );
   `);
+    await db.execute(`
+     CREATE TABLE IF NOT EXISTS blocked_slots (
+     id TEXT PRIMARY KEY,
+     professionalId TEXT NOT NULL,
+     date TEXT NOT NULL,
+     startTime TEXT NOT NULL,
+     endTime TEXT NOT NULL,
+     reason TEXT,
+     allDay INTEGER NOT NULL DEFAULT 0,
+     createdAt TEXT NOT NULL
+     );
+     `);
 }
 
 module.exports = { db, init };
