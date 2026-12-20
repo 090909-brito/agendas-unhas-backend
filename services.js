@@ -10,6 +10,7 @@ const CATEGORIES = [
   { id: "manutencao", label: "Retirada / Manutenção" },
   { id: "sobrancelha", label: "Sobrancelha / Buço" },
   { id: "cilios", label: "Cílios" },
+  { id: "cabelo", label: "Cabelo" },
 ];
 
 const SERVICES = [
@@ -46,11 +47,21 @@ const SERVICES = [
   { id: "s24", cat: "cilios", name: "Colocação de cílios", duration: 120, price: 130 },
   { id: "s25", cat: "cilios", name: "Manutenção de cílios", duration: 90, price: 90 },
   { id: "s26", cat: "cilios", name: "Retirada de cílios", duration: 30, price: 50 },
+
+  { id: "s27", cat: "cabelo", name: "Escova", duration: 60, price: 65, priceFrom: true, professionals: ["giovana"]}, 
+  { id: "s28", cat: "cabelo", name: "Corte", duration: 60, price: 90, professionals: ["giovana"] },
+  { id: "s29", cat: "cabelo", name: "Hidratação com Escova", duration: 60, price: 90, priceFrom: true, professionals: ["giovana"] },
+  { id: "s30", cat: "cabelo", name: "Tinta na raiz (tinta do salão)", duration: 90, price: 140, professionals: ["giovana"] },
+  { id: "s31", cat: "cabelo", name: "Tinta no cabelo todo (tinta do salão)", duration: 120, price: 160, priceFrom: true, professionals: ["giovana"] },
+  { id: "s32", cat: "cabelo", name: "Aplicação de tinta (tinta da cliente)", duration: 90, price: 90, professionals: ["giovana"] },
+  { id: "s33", cat: "cabelo", name: "Mechas", duration: 180, price: 300, priceFrom: true, professionals: ["giovana"] },
+  { id: "s34", cat: "cabelo", name: "Alisamento", duration: 120, price: 200, priceFrom: true, professionals: ["giovana"] },
 ];
 
 const PROFESSIONALS = [
   { id: "carol", name: "Carol", initials: "CA", whatsapp: "5551994728357" },
   { id: "suelen", name: "Suelen", initials: "SU", whatsapp: "5551985238712" },
+  { id: "giovana", name: "Giovana", initials: "GI", whatsapp: "5551995502433" },
 ];
 
 module.exports = { CATEGORIES, SERVICES, PROFESSIONALS };
