@@ -39,14 +39,14 @@ const SERVICES = [
   { id: "s18", cat: "manutencao", name: "Manutenção de alongamento c/ esmaltação em gel", duration: 120, price: 150 },
   { id: "s19", cat: "manutencao", name: "Retirada de esmaltação", duration: 30, price: 15 },
 
-  { id: "s20", cat: "sobrancelha", name: "Sobrancelha limpeza", duration: 30, price: 30 },
-  { id: "s21", cat: "sobrancelha", name: "Buço", duration: 15, price: 15 },
-  { id: "s22", cat: "sobrancelha", name: "Buço + sobrancelha", duration: 30, price: 40 },
+  { id: "s20", cat: "sobrancelha", name: "Sobrancelha limpeza", duration: 30, price: 30, professionals: ["carol"] },
+  { id: "s21", cat: "sobrancelha", name: "Buço", duration: 15, price: 15, professionals: ["carol"] },
+  { id: "s22", cat: "sobrancelha", name: "Buço + sobrancelha", duration: 30, price: 40, professionals: ["carol"] },
 
-  { id: "s23", cat: "cilios", name: "Lash lifting", duration: 90, price: 90 },
-  { id: "s24", cat: "cilios", name: "Colocação de cílios", duration: 120, price: 130 },
-  { id: "s25", cat: "cilios", name: "Manutenção de cílios", duration: 90, price: 90 },
-  { id: "s26", cat: "cilios", name: "Retirada de cílios", duration: 30, price: 50 },
+  { id: "s23", cat: "cilios", name: "Lash lifting", duration: 90, price: 90, professionals: ["carol"] },
+  { id: "s24", cat: "cilios", name: "Colocação de cílios", duration: 120, price: 130, professionals: ["carol"] },
+  { id: "s25", cat: "cilios", name: "Manutenção de cílios", duration: 90, price: 90, professionals: ["carol"] },
+  { id: "s26", cat: "cilios", name: "Retirada de cílios", duration: 30, price: 50, professionals: ["carol"] },
 
   { id: "s27", cat: "cabelo", name: "Escova", duration: 60, price: 65, priceFrom: true, professionals: ["giovana"]}, 
   { id: "s28", cat: "cabelo", name: "Corte", duration: 60, price: 90, professionals: ["giovana"] },
